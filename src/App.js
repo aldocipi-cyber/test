@@ -2,45 +2,53 @@ import "./App.css";
 import { Home } from "./Home";
 import { Department } from "./Department";
 import { Employee } from "./Employee";
-import { BrowserRouter, Route, Switch, NavLink } from "react-router-dom";
+import { BrowserRouter, Route, Switch, NavLink, Redirect } from "react-router-dom";
 
 function App() {
   return (
     <BrowserRouter>
-      <div className="App container">
-        <h3 className="d-flex justify-content-center m-3">React JS Frontend</h3>
+      <div className="app-shell">
+        <aside className="sidebar">
+          <div className="sidebar-brand">
+            <div className="brand-mark">PD</div>
+            <div>
+              <div className="brand-name">PeopleDesk</div>
+              <div className="brand-sub">HR Platform</div>
+            </div>
+          </div>
 
-        <nav className="navbar navbar-expand-sm bg-light navbar-dark">
-          <ul className="navbar-nav">
-            <li className="nav-item m-1">
-              <NavLink className="btn btn-light btn-outline-primary" to="/home">
-                Home
-              </NavLink>
-            </li>
-            <li className="nav-item- m-1">
-              <NavLink
-                className="btn btn-light btn-outline-primary"
-                to="/department"
-              >
-                Department
-              </NavLink>
-            </li>
-            <li className="nav-item- m-1">
-              <NavLink
-                className="btn btn-light btn-outline-primary"
-                to="/employee"
-              >
-                Employee
-              </NavLink>
-            </li>
-          </ul>
-        </nav>
+          <nav className="sidebar-nav">
+            <div className="nav-section-label">Overview</div>
+            <NavLink exact to="/home" className="sidebar-link" activeClassName="active">
+              <i className="bi bi-house-door"></i>
+              Dashboard
+            </NavLink>
 
-        <Switch>
-          <Route path="/home" component={Home} />
-          <Route path="/department" component={Department} />
-          <Route path="/employee" component={Employee} />
-        </Switch>
+            <div className="nav-section-label">Manage</div>
+            <NavLink to="/department" className="sidebar-link" activeClassName="active">
+              <i className="bi bi-diagram-3"></i>
+              Departments
+            </NavLink>
+            <NavLink to="/employee" className="sidebar-link" activeClassName="active">
+              <i className="bi bi-person-badge"></i>
+              Employees
+            </NavLink>
+          </nav>
+        </aside>
+
+        <main className="main">
+          <header className="topbar">
+            <span className="topbar-label">PeopleDesk — HR Management</span>
+          </header>
+          <div className="page-body">
+            <Switch>
+              <Route path="/home" component={Home} />
+              <Route path="/department" component={Department} />
+              <Route path="/employee" component={Employee} />
+              <Redirect from="/" to="/home" />
+            </Switch>
+          </div>
+        </main>
       </div>
     </BrowserRouter>
   );
